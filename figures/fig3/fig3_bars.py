@@ -1,8 +1,6 @@
 '''
 Maximum attachment in log. vs. stationary, glass vs. Petri.
 Compared with bacterized and filtered medium.
-
-TODO: there's an error in the background count of the filtered experiment.
 '''
 from figures.figures import *
 import os
@@ -61,31 +59,50 @@ def max_attachment(data):
     data = data[(data['t']>0*60) & (data['t']<60*60)]
     data['n'] = data['attached'] + data['swimming']
     data['attached_p'] = data['attached']/data['n']
-    imax_control = data['attached_p'].idxmax()
-    max_control = data.loc[imax_control, 'attached_p']
-    n_control = data.loc[imax_control, 'n']
-    return max_control, n_control
-    #return data['attached_p'].mean(), data['n'].mean()
+    imax_p = data['attached_p'].idxmax()
+    max_p = data.loc[imax_p, 'attached_p']
+    n = data.loc[imax_p, 'n']
+    print('n =', n)
+    return max_p, n
+
+# Proportion of attached cells between 30 and 60 min
+def mean_attachment(data):
+    data = data[(data['t']>30*60) & (data['t']<60*60)]
+    data['n'] = data['attached'] + data['swimming']
+    data['attached_p'] = data['attached']/data['n']
+    return data['attached_p'].mean(), data['n'].mean()
+
+#max_attachment = mean_attachment
 
 # Plot
 fig, ax = plt.subplots(figsize=figsize)
 
-bars_proportions(ax, (1, *max_attachment(log_glass)),
-                     (2, *max_attachment(log_glass2)),
-                     (3, *max_attachment(stat_glass)),
-                     (4, *max_attachment(log_Petri)),
-                     (5, *max_attachment(log_Petri2)),
-                     (6, *max_attachment(stat_Petri)),
-                     (7, *max_attachment(stat_Petri2)),
-                     (8, *max_attachment(filtered)),
-                     (9, *max_attachment(culture)),
-                     (10, *max_attachment(culture_Petri)),
-                     (11, *max_attachment(culture_Petri2)),
+colors = [
+    "#222222",  # black = stat on glass
+    "#8C8C8C",  # grey = stat on Petri
+    "#1F5FA8",  # blue = log on glass
+    "#8DB8E8",  # lighter blue = log on Petri
+    "#2E8B57",  # green
+    "#8FD19E",  # lighter green
+]
+
+bars_proportions(ax, (1, *max_attachment(log_glass), colors[2]),
+                     (2, *max_attachment(log_glass2), colors[2]),
+                     (3, *max_attachment(log_Petri), colors[3]),
+                     (4, *max_attachment(log_Petri2), colors[3]),
+                     (5, *max_attachment(stat_glass), colors[0]),
+                     (6, *max_attachment(stat_Petri), colors[1]),
+                     (7, *max_attachment(stat_Petri2), colors[1]),
+                     (9, *max_attachment(filtered), colors[3]), # Petri
+                     (11, *max_attachment(culture), colors[2]), # Glass
+                     (12, *max_attachment(culture_Petri), colors[3]),
+                     (13, *max_attachment(culture_Petri2), colors[3]),
                      )
 
 ax.set_xlabel(' ')
 ax.set_ylabel('Immobile cells (%)')
 ax.set_ylim(0, 110)
+ax.set_xticks([])
 
 plt.tight_layout()
 plt.savefig(output_fig)

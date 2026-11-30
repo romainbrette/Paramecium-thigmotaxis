@@ -22,7 +22,11 @@ def bars_proportions(ax, *conditions, verbose=True):
     ax.spines['right'].set_visible(False)
     ax.spines['top'].set_visible(False)
 
-    name, prop, n = zip(*conditions)
+    if len(conditions[0])==3:
+        name, prop, n = zip(*conditions)
+        color = ['0.6'] * len(conditions)
+    else: # 4
+        name, prop, n, color = zip(*conditions)
     prop, n = np.array(prop), np.array(n)
     sd = (prop*(1-prop)/n)**.5
 
@@ -30,7 +34,7 @@ def bars_proportions(ax, *conditions, verbose=True):
         name,
         100*prop,
         yerr=100*sd,
-        color='0.6',
+        color=color,
         width=0.6,
         capsize = 4,
         error_kw = dict(linewidth=1, zorder=3, ecolor="black")
