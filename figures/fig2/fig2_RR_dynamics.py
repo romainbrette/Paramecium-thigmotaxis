@@ -7,20 +7,26 @@ import pandas as pd
 
 filename_RR = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count2.tsv')
 filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv')
+filename_RR2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate.tsv')
+filename_control2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control.tsv')
+
 output_fig = os.path.expanduser('~/Downloads/fig2_RR_1h.pdf')
 
 figsize = (2, 2)
 
 # Read data
 data_RR = pd.read_csv(filename_RR, sep='\t')
-data_RR['n'] = data_RR['attached'] + data_RR['swimming']
-data_RR['attached_p'] = data_RR['attached']/data_RR['n']
 data_control = pd.read_csv(filename_control, sep='\t')
-data_control['n'] = data_control['attached'] + data_control['swimming']
-data_control['attached_p'] = data_control['attached']/data_control['n']
+data_RR2 = pd.read_csv(filename_RR2, sep='\t')
+data_control2 = pd.read_csv(filename_control2, sep='\t')
 
-print('Na+, n =', data_RR['n'].median())
-print('Control, n =', data_control['n'].median())
+for df in (data_RR, data_RR2, data_control, data_control2):
+    df['n'] = df['attached'] + df['swimming']
+    df['attached_p'] = df['attached']/df['n']
+
+for RR, control in ((data_RR, data_control), (data_RR2, data_control2)):
+    print('RR, n =', RR['n'].median())
+    print('Control, n =', control['n'].median())
 
 # Plot
 fig, ax = plt.subplots(figsize=figsize)
@@ -29,7 +35,9 @@ ax.spines['top'].set_visible(False)
 
 window_size = 30+1 # times 10 s = 5 min
 ax.plot(data_control['t']/60., 100*data_control['attached_p'].rolling(window=window_size, center=True).mean(), 'k')
+ax.plot(data_control2['t']/60., 100*data_control2['attached_p'].rolling(window=window_size, center=True).mean(), "#8C8C8C")
 ax.plot(data_RR['t']/60., 100*data_RR['attached_p'].rolling(window=window_size, center=True).mean(), color='#1b9e77')
+ax.plot(data_RR2['t']/60., 100*data_RR2['attached_p'].rolling(window=window_size, center=True).mean(), color="#8FD19E")
 
 ax.set_xlabel('Time (min)')
 ax.set_ylabel('Immobile cells (%)')
