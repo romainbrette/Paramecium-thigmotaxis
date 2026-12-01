@@ -14,7 +14,10 @@ filename_log_Petri2 = os.path.join(data_path, 'Dynamics/Ca-K solution - Petri di
 filename_stat_Petri = os.path.join(data_path, 'Dynamics/Ca-K solution - Petri dish - stationary/count.tsv')
 filename_stat_Petri2 = os.path.join(data_path, 'Dynamics/Ca-K solution - Petri dish - stationary/count-replicate.tsv')
 
-filename_filtered = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count.tsv') # on Petri dish  ## pb with these data!
+filename_filtered = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count.tsv') # on Petri dish
+filename_filtered2 = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate.tsv')
+filename_filtered3 = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate2.tsv')
+
 filename_culture = os.path.join(data_path, 'Dynamics/Log cells in culture medium/count.tsv')
 filename_culture_Petri = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv')
 filename_culture_Petri2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/0.4 mM EGTA vs control/count2.tsv')
@@ -32,6 +35,8 @@ log_Petri2 = pd.read_csv(filename_log_Petri2, sep='\t')
 stat_Petri = pd.read_csv(filename_stat_Petri, sep='\t')
 stat_Petri2 = pd.read_csv(filename_stat_Petri2, sep='\t')
 filtered = pd.read_csv(filename_filtered, sep='\t')
+filtered2 = pd.read_csv(filename_filtered2, sep='\t')
+filtered3 = pd.read_csv(filename_filtered3, sep='\t')
 culture = pd.read_csv(filename_culture, sep='\t')
 culture_Petri = pd.read_csv(filename_culture_Petri, sep='\t')
 culture_Petri2 = pd.read_csv(filename_culture_Petri2, sep='\t')
@@ -50,6 +55,8 @@ for var in ('attached', 'swimming'):
     stat_Petri[var] = stat_Petri[var].rolling(window=window_size_Petri, center=True).mean()
     stat_Petri2[var] = stat_Petri2[var].rolling(window=window_size_Petri, center=True).mean()
     filtered[var] = filtered[var].rolling(window=window_size_Petri, center=True).mean()
+    filtered2[var] = filtered2[var].rolling(window=window_size_Petri, center=True).mean()
+    filtered3[var] = filtered3[var].rolling(window=window_size_Petri, center=True).mean()
     culture[var] = culture[var].rolling(window=window_size_Petri, center=True).mean()
     culture_Petri[var] = culture_Petri[var].rolling(window=window_size_Petri, center=True).mean()
     culture_Petri2[var] = culture_Petri2[var].rolling(window=window_size_Petri, center=True).mean()
@@ -94,9 +101,11 @@ bars_proportions(ax, (1, *max_attachment(log_glass), colors[2]),
                      (6, *max_attachment(stat_Petri), colors[1]),
                      (7, *max_attachment(stat_Petri2), colors[1]),
                      (9, *max_attachment(filtered), colors[3]), # Petri
-                     (11, *max_attachment(culture), colors[2]), # Glass
-                     (12, *max_attachment(culture_Petri), colors[3]),
-                     (13, *max_attachment(culture_Petri2), colors[3]),
+                     (10, *max_attachment(filtered2), colors[3]), # Petri
+                     (11, *max_attachment(filtered3), colors[3]), # Petri
+                     (13, *max_attachment(culture), colors[2]), # Glass
+                     (14, *max_attachment(culture_Petri), colors[3]),
+                     (15, *max_attachment(culture_Petri2), colors[3]),
                      )
 
 ax.set_xlabel(' ')
