@@ -72,7 +72,8 @@ data = filter_shape(data, length=None)
 
 data_background = data_background[data_background['frame']*window_size*dt<=P['tmax']]
 scale_lengths(data_background, background_pixel_size)
-data_background = filter_shape(data_background, length=None)
+#data_background = filter_shape(data_background, length=None)
+data_background = filter_shape(data_background, length=(10., 220.), width=(8., 120.))
 
 data['speed'] *= pixel_size/dt
 data["frame"] = data["frame"].astype(int)

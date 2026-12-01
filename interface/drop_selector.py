@@ -16,8 +16,8 @@ def click_on_drop(image, erosion=15):
     Shows an image and lets the user select a drop.
     '''
     # edge detection
-    edges = feature.canny(image, sigma=3)#, use_quantiles=True)
-    edges = morphology.binary_closing(edges, morphology.disk(2))
+    edges = feature.canny(image, sigma=2)#, use_quantiles=True)
+    edges = morphology.binary_closing(edges, morphology.disk(5))
     # fill
     mask = ndi.binary_fill_holes(edges)
     # erode
