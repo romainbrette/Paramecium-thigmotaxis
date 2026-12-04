@@ -11,7 +11,7 @@ from figures.figures import *
 filename = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/tracking_linked_with_features_20.0_fps_1_um_replicate2-control.tsv') # matched control
 output_fig = os.path.expanduser('~/Downloads/fig1_speed.pdf')
 
-figsize = (2, 2)
+figsize = (1.5, 2)
 
 # Read data
 data = magic_load_trajectories(filename) # could be a simple read_csv
@@ -43,14 +43,14 @@ scale = 1/max([c.max() for c in counts])
 zoom = 1#1.5
 
 for i, c in enumerate(counts):
-    ax.stairs((i + c*scale*zoom)*duration/n_intervals, bins, baseline=i*duration/n_intervals, orientation='horizontal',
+    ax.stairs((i + c*scale*zoom)*duration/n_intervals, bins/1000, baseline=i*duration/n_intervals, orientation='horizontal',
               fill=True, color='black')
 
-ax.set_xticks([0, duration//4, duration//2, (duration*3)//4, duration])
+ax.set_xticks([0, duration//2, duration])
 for side in ('top', 'right'):
     ax.spines[side].set_visible(False)
 ax.set_xlabel('Time (min)')
-ax.set_ylabel('Speed ($\mu$m/s)')
+ax.set_ylabel('Speed (mm/s)')
 
 plt.tight_layout()
 plt.savefig(output_fig)

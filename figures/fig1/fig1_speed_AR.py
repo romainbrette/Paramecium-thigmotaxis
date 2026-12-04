@@ -12,7 +12,7 @@ filename_filtered = os.path.join(data_path, 'Dynamics/Log cells in filtered medi
 filename_control = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/tracking_linked_with_features_20.0_fps_1_um_replicate2-control.tsv') # matched control
 output_fig = os.path.expanduser('~/Downloads/fig1_speed_AR.pdf')
 
-figsize = (2, 2)
+figsize = (1.5, 2)
 
 # Read data
 data_control = magic_load_trajectories(filename_control) # could be a simple read_csv
