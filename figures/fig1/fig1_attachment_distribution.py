@@ -8,7 +8,8 @@ from figures.figures import *
 import numpy as np
 from scipy.stats import linregress
 
-filename = os.path.join(data_path, 'Dynamics/Log cells in culture medium/background/tracking_linked_20.0_fps_1_um.tsv')
+#filename = os.path.join(data_path, 'Dynamics/Log cells in culture medium/background/tracking_linked_20.0_fps_1_um.tsv')
+filename = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/background/tracking_linked_20.0_fps_1_um-replicate2_1.tsv') # matched control
 output_fig = os.path.expanduser('~/Downloads/fig1_attachment_duration.pdf')
 
 figsize = (3, 2)
