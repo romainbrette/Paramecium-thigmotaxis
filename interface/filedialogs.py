@@ -31,14 +31,14 @@ def ask_open_movie(initialdir=None, guess=True):
     root.withdraw()  # Hide the main window
     filename = filedialog.askopenfilename(initialdir=initialdir, title='Choose a movie',
                                           filetypes=[
-                                              ("Movies", "*.mp4 *.avi *.czi"),
+                                              ("Movies", "*.mp4 *.avi *.czi *.wmv"),
                                               ("Images", "*.tif *.tiff *.png *.jpg")
                                           ])
     root.destroy()
 
     # Check if it's an image or a movie
     ext = os.path.splitext(filename)[1]
-    if (ext=='.mp4') or (ext=='.avi'):
+    if (ext=='.mp4') or (ext=='.avi') or (ext=='.wmv'):
         movie = MovieFile(filename)
     elif (ext=='.czi'):
         movie = CZIMovie(filename)

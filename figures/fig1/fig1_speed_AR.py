@@ -1,5 +1,5 @@
 '''
-Speed distribution with filtered vs. control.
+AR rate vs. speed with filtered vs. control.
 '''
 import os
 from trajectories.magic_loading import *
