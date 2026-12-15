@@ -5,26 +5,30 @@ from figures.figures import *
 import os
 import pandas as pd
 
-filename_RR = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count2.tsv')
-filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv')
-filename_RR2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate.tsv')
-filename_control2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control.tsv')
+filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count2.tsv'),
+               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-2.tsv'),
+               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-4.tsv'),
+               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-3.tsv')]
+filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv'),
+                    os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-2.tsv'),
+                    os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-4.tsv'),
+                    os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-3.tsv')]
 
 output_fig = os.path.expanduser('~/Downloads/fig2_RR_1h.pdf')
 
 figsize = (2, 2)
 
 # Read data
-data_RR = pd.read_csv(filename_RR, sep='\t')
-data_control = pd.read_csv(filename_control, sep='\t')
-data_RR2 = pd.read_csv(filename_RR2, sep='\t')
-data_control2 = pd.read_csv(filename_control2, sep='\t')
+data_RR = [pd.read_csv(filename, sep='\t') for filename in filename_RR]
+data_control = [pd.read_csv(filename, sep='\t') for filename in filename_control]
 
-for df in (data_RR, data_RR2, data_control, data_control2):
+for df in data_RR+data_control:
     df['n'] = df['attached'] + df['swimming']
-    df['attached_p'] = df['attached']/df['n']
+    n = df[df['t']<60]['swimming'].median()
+    #print(n)
+    df['attached_p'] = 1 - df['swimming']/n # df['n']
 
-for RR, control in ((data_RR, data_control), (data_RR2, data_control2)):
+for RR, control in zip(data_RR, data_control):
     print('RR, n =', RR['n'].median())
     print('Control, n =', control['n'].median())
 
@@ -34,10 +38,15 @@ ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 
 window_size = 30+1 # times 10 s = 5 min
-ax.plot(data_control['t']/60., 100*data_control['attached_p'].rolling(window=window_size, center=True).mean(), 'k')
-ax.plot(data_control2['t']/60., 100*data_control2['attached_p'].rolling(window=window_size, center=True).mean(), "#8C8C8C")
-ax.plot(data_RR['t']/60., 100*data_RR['attached_p'].rolling(window=window_size, center=True).mean(), color='#1b9e77')
-ax.plot(data_RR2['t']/60., 100*data_RR2['attached_p'].rolling(window=window_size, center=True).mean(), color="#8FD19E")
+for i in range(len(data_control)):
+    if i ==3:
+        color_control = 'k'
+        color_RR = '#1b9e77'
+    else:
+        color_control = "#8C8C8C"
+        color_RR = "#8FD19E"
+    ax.plot(data_control[i]['t']/60., 100*data_control[i]['attached_p'].rolling(window=window_size, center=True).mean(), color_control)
+    ax.plot(data_RR[i]['t']/60., 100*data_RR[i]['attached_p'].rolling(window=window_size, center=True).mean(), color=color_RR)
 
 ax.set_xlabel('Time (min)')
 ax.set_ylabel('Immobile cells (%)')

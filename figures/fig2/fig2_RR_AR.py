@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 from figures.figures import *
 from trajectories.trajectory_analysis import *
 
-filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um_control.tsv')
-filename_RR = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um_RR.tsv')
+filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um-replicate-control-3.tsv')
+filename_RR = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um-replicate-RR-3.tsv')
 output_fig = os.path.expanduser('~/Downloads/fig2_RR_AR.pdf')
 
 figsize = (2, 2)
@@ -37,7 +37,7 @@ ax_hist.yaxis.set_visible(False)
 
 
 for data, color in ((data_control, 'k'), (data_RR, '#1b9e77')):
-    selection = data[(data['frame']*dt>60*60) & (data['frame']*dt<65*60)]
+    selection = data[(data['frame']*dt>50*60) & (data['frame']*dt<60*60)]
     # Mean speed over the 20 previous frames (not including the current and previous ones)
     selection['speed_prev20'] = selection.groupby('id')['speed'].transform(lambda s: s.shift(2).rolling(20, min_periods=20).mean())
 
