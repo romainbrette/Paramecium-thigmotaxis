@@ -1,5 +1,5 @@
 '''
-Proportion of attached cells vs. time in culture medium.
+Proportion of attached cells vs. time in culture medium. (OLD FIGURE)
 '''
 from figures.figures import *
 import os

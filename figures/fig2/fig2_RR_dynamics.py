@@ -5,11 +5,11 @@ from figures.figures import *
 import os
 import pandas as pd
 
-filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count2.tsv'),
-               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-2.tsv'),
+filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count2.tsv'), # 10 s backgrounds
+               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-2.tsv'), # 5 s backgrounds
                os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-4.tsv'),
                os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-3.tsv')]
-filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv'),
+filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv'), # 10 s backgrounds
                     os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-2.tsv'),
                     os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-4.tsv'),
                     os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-3.tsv')]
@@ -37,7 +37,7 @@ fig, ax = plt.subplots(figsize=figsize)
 ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 
-window_size = 30+1 # times 10 s = 5 min
+window_size = [31, 61, 61, 61] # 5 min
 for i in range(len(data_control)):
     if i ==3:
         color_control = 'k'
@@ -45,8 +45,8 @@ for i in range(len(data_control)):
     else:
         color_control = "#8C8C8C"
         color_RR = "#8FD19E"
-    ax.plot(data_control[i]['t']/60., 100*data_control[i]['attached_p'].rolling(window=window_size, center=True).mean(), color_control)
-    ax.plot(data_RR[i]['t']/60., 100*data_RR[i]['attached_p'].rolling(window=window_size, center=True).mean(), color=color_RR)
+    ax.plot(data_control[i]['t']/60., 100*data_control[i]['attached_p'].rolling(window=window_size[i], center=True).mean(), color_control)
+    ax.plot(data_RR[i]['t']/60., 100*data_RR[i]['attached_p'].rolling(window=window_size[i], center=True).mean(), color=color_RR)
 
 ax.set_xlabel('Time (min)')
 ax.set_ylabel('Immobile cells (%)')

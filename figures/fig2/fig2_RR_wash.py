@@ -5,7 +5,7 @@ from figures.figures import *
 import os
 import pandas as pd
 
-filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-4-wash.tsv'),
+filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-4-wash.tsv'), # 5 s backgrounds
                os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-3-wash.tsv')]
 filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-control-4-wash.tsv'),
                     os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-control-3-wash.tsv')]
@@ -33,7 +33,7 @@ fig, ax = plt.subplots(figsize=figsize)
 ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 
-window_size = 30+1 # times 10 s = 5 min
+window_size = 60+1 # times 5 s = 5 min
 for i in range(len(data_control)):
     if i ==1:
         color_control = 'k'

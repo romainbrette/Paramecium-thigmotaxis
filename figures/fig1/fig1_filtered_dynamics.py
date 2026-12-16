@@ -5,12 +5,12 @@ from figures.figures import *
 import os
 import pandas as pd
 
-filename_filtered = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate2.tsv')
+filename_filtered = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate2.tsv') # 5 s backgrounds
 filename_control = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate2-control.tsv') # matched control
 filename_filtered2 = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count-replicate.tsv')
 filename_filtered3 = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/count.tsv')
-filename_control2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv')
-filename_control3 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/0.4 mM EGTA vs control/count2.tsv')
+filename_control2 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count.tsv') # 10 s backgrounds
+filename_control3 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/0.4 mM EGTA vs control/count2.tsv') # 5 s backgrounds
 
 output_fig = os.path.expanduser('~/Downloads/fig1_filtered_dynamics.pdf')
 
@@ -34,7 +34,8 @@ ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 
 window_size = 60+1 # times 5 s = 5 min
-ax.plot(control2['t']/60., 100*control2['attached_p'].rolling(window=window_size, center=True).mean(), "#8C8C8C")
+window_size2 = 30+1 # times 10 s = 5 min
+ax.plot(control2['t']/60., 100*control2['attached_p'].rolling(window=window_size2, center=True).mean(), "#8C8C8C")
 ax.plot(control3['t']/60., 100*control3['attached_p'].rolling(window=window_size, center=True).mean(), "#8C8C8C")
 ax.plot(control['t']/60., 100*control['attached_p'].rolling(window=window_size, center=True).mean(), 'k')
 ax.plot(filtered2['t']/60., 100*filtered2['attached_p'].rolling(window=window_size, center=True).mean(), color="#8FD19E")
