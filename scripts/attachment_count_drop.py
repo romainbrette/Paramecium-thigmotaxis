@@ -177,6 +177,7 @@ def process_ROI(region):
 
 ## Select a ROI
 #DropClicker(imageio.imread(image_filename), process=process_ROI)
-region = click_on_drop(imageio.imread(image_filename), erosion=15)
-process_ROI(region)
+while True:
+    region = click_on_drop(imageio.imread(image_filename), erosion=15)
+    process_ROI(region)
 plt.show()
