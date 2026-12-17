@@ -5,10 +5,10 @@ from figures.figures import *
 import os
 import pandas as pd
 
-filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-4-wash.tsv'), # 5 s backgrounds
-               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-3-wash.tsv')]
-filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-control-4-wash.tsv'),
-                    os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/wash/count-replicate-control-3-wash.tsv')]
+filename_RR = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-4-wash.tsv'), # 5 s backgrounds
+               os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-3-wash.tsv')]
+filename_control = [os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-4-wash.tsv'),
+                    os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/count-replicate-control-3-wash.tsv')]
 
 output_fig = os.path.expanduser('~/Downloads/fig2_RR_wash.pdf')
 

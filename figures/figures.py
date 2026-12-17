@@ -50,6 +50,7 @@ def bars_proportions_with_p(ax, *conditions, verbose=True):
     Makes a plot with bars showing proportions of cells.
     Shows error bars based on binomial distribution (s.e.m.).
 
+    `conditions` is a list of (label, (p, n))
     Works with just two conditions.
     '''
 

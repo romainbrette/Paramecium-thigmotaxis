@@ -12,7 +12,7 @@ from scipy.stats import linregress
 filename = os.path.join(data_path, 'Dynamics/Log cells in filtered medium/background/tracking_linked_20.0_fps_1_um-replicate2_1.tsv') # matched control
 output_fig = os.path.expanduser('~/Downloads/fig1_attachment_duration.pdf')
 
-figsize = (3, 2)
+figsize = (2, 2)
 
 # Read data
 data = magic_load_trajectories(filename) # could be a simple read_csv
