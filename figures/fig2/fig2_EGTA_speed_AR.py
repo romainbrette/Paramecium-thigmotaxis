@@ -8,8 +8,9 @@ import matplotlib.pyplot as plt
 from figures.figures import *
 from trajectories.trajectory_analysis import *
 
-filename_037 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/0.38 mM vs. 0.37 mM vs. 0.32 mM EGTA/tracking_linked_with_features_20.0_fps_1_um_037.tsv')
-filename_032 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/0.38 mM vs. 0.37 mM vs. 0.32 mM EGTA/tracking_linked_with_features_20.0_fps_1_um_032.tsv')
+filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/replicates/1/tracking_linked_with_features_20.0_fps_1_um_1.tsv')
+filename_032 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/replicates/1/tracking_linked_with_features_20.0_fps_1_um_3.tsv')
+filename_037 = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus EGTA/replicates/1/tracking_linked_with_features_20.0_fps_1_um_2.tsv')
 output_fig = os.path.expanduser('~/Downloads/fig2_EGTA_speed_AR.pdf')
 
 figsize = (1.5, 2)
@@ -17,6 +18,7 @@ figsize = (1.5, 2)
 # Read data
 data_032 = magic_load_trajectories(filename_032) # could be a simple read_csv
 data_037 = magic_load_trajectories(filename_037) # could be a simple read_csv
+data_control = magic_load_trajectories(filename_control) # could be a simple read_csv
 fps, _ = guess_fps_and_pixelsize(filename_032)
 print('FPS =', fps, 'Hz')
 dt = 1/fps
@@ -36,7 +38,7 @@ ax_hist.spines["left"].set_visible(False)
 ax_hist.yaxis.set_visible(False)
 
 
-for data, color in ((data_032, 'k'), (data_037, '#1b9e77')):
+for data, color in ((data_control, 'k'), (data_037, '#1b9e77'), (data_032, '#d95f02')):
     selection = data[(data['frame']*dt>45*60) & (data['frame']*dt<60*60)]
     # Mean speed over the 20 previous frames (not including the current and previous ones)
     selection['speed_prev20'] = selection.groupby('id')['speed'].transform(lambda s: s.shift(2).rolling(20, min_periods=20).mean())

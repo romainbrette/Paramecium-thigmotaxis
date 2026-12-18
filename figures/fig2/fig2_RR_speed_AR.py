@@ -10,9 +10,9 @@ from trajectories.trajectory_analysis import *
 
 filename_control = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um-replicate-control-3.tsv')
 filename_RR = os.path.join(data_path, 'Dynamics/Log cells in culture medium plus RR/tracking_linked_with_features_20.0_fps_1_um-replicate-RR-3.tsv')
-output_fig = os.path.expanduser('~/Downloads/fig2_RR_AR.pdf')
+output_fig = os.path.expanduser('~/Downloads/fig2_RR_speed_AR.pdf')
 
-figsize = (2, 2)
+figsize = (1.5, 2)
 
 # Read data
 data_control = magic_load_trajectories(filename_control) # could be a simple read_csv
@@ -61,8 +61,8 @@ for data, color in ((data_control, 'k'), (data_RR, '#1b9e77')):
 
 ax.set_xlim(0, 1200)
 ax.set_xticks([0, 500, 1000])
-ax.set_ylim(0, 1.)
-ax.set_yticks([0, 0.5, 1])
+ax.set_ylim(0, 2.)
+ax.set_yticks([0, 1, 2])
 ax.set_xlabel('Speed ($\mu$m/s)')
 ax.set_ylabel('AR rate (Hz)')
 
